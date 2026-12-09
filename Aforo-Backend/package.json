@@ -6,7 +6,8 @@
   "scripts": {
   "start": "node src/index.js",
   "dev": "node --watch src/index.js",
-  "seed": "node src/scripts/crearUsuario.js"
+  "seed": "node src/scripts/crearUsuario.js",
+  "confirmar-correo": "node src/scripts/confirmarCorreo.js"
  }, 
   "keywords": [],
   "author": "",

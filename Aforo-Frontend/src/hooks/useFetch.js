@@ -29,6 +29,10 @@ export function useFetch() {
             toast.dismiss(loadingToast)
             toast.error(error.response?.data?.msg || "Ocurrió un error inesperado")
             console.error(error)
+            return {
+                error: true,
+                ...(error.response?.data ?? {}),
+            }
         }
         finally {
             setLoading(false)

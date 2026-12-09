@@ -8,7 +8,12 @@ const app = express()
 dotenv.config()
 
 app.use(express.json())
-app.use(cors())
+const frontendUrl = (process.env.URL_FRONTEND || "http://localhost:5173").replace(/\/+$/, "")
+app.use(cors({
+    origin: frontendUrl,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}))
 
 app.set("port", process.env.PORT || 3000)
 

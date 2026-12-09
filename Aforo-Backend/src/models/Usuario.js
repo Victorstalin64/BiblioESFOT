@@ -34,6 +34,19 @@ const usuarioSchema = new Schema({
         type: String,
         default: null
     },
+    tokenPurpose: {
+        type: String,
+        enum: ["confirmacion", "recuperacion"],
+        default: null
+    },
+    tokenExpiresAt: {
+        type: Date,
+        default: null
+    },
+    confirmEmail: {
+        type: Boolean,
+        default: false
+    },
     rol: {
         type: String,
         enum: ["estudiante", "administrador"],
@@ -43,20 +56,23 @@ const usuarioSchema = new Schema({
     timestamps: true
 })
 
+// Método para cifrar el password
 usuarioSchema.methods.encryptPassword = async function (passwordUser) {
-    const salt = bcrypt.genSaltSync(10)
-    const passwordEncryp = bcrypt.hashSync(passwordUser, salt)
-    return passwordEncryp
+    const salt = await bcrypt.genSalt(10)
+    return await bcrypt.hash(passwordUser, salt)
 }
 
+// Método para verificar si el password es el mismo de la BDD
 usuarioSchema.methods.matchPassword = async function (passwordUser) {
-    const response = await bcrypt.compare(passwordUser, this.password)
-    return response
+    return await bcrypt.compare(passwordUser, this.password)
 }
 
-usuarioSchema.methods.createToken = function () {
-    const tokenGenerado = randomBytes(2).toString("hex").toUpperCase()
+// Método para crear un token (no JWT) que se envía por correo
+usuarioSchema.methods.createToken = function (purpose, ttlMinutes = 30) {
+    const tokenGenerado = randomBytes(16).toString("hex")
     this.token = tokenGenerado
+    this.tokenPurpose = purpose
+    this.tokenExpiresAt = new Date(Date.now() + ttlMinutes * 60 * 1000)
     return tokenGenerado
 }
 
