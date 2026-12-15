@@ -33,6 +33,9 @@ const Dashboard = () => {
                     <li className="text-center">
                         <Link to="/dashboard" className={enlace("/dashboard")}>Dashboard</Link>
                     </li>
+                    <li className="text-center">
+                        <Link to="/dashboard/profile" className={enlace("/dashboard/profile")}>Mi perfil</Link>
+                    </li>
                 </ul>
             </div>
 

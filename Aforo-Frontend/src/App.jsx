@@ -11,6 +11,7 @@ import Reset from "./pages/Reset"
 import { NotFound } from "./pages/NotFound"
 import Dashboard from "./layout/Dashboard"
 import Panel from "./pages/Panel"
+import Profile from "./pages/Profile"
 import PrivateRoute from "./routes/PrivateRoute"
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
 
         <Route path="dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>}>
           <Route index element={<Panel />} />
+          <Route path="profile" element={<Profile />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

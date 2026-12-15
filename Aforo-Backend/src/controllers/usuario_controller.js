@@ -126,7 +126,8 @@ const recuperarPassword = async (req, res) => {
             try {
                 await sendMailToRecoveryPassword(usuarioBDD.email, token)
             } catch (errorCorreo) {
-                console.log(errorCorreo)
+                console.error("Error al enviar el correo de recuperación:", errorCorreo.code || errorCorreo.message)
+                return res.status(503).json({ msg: "No se pudo enviar el correo de recuperación. Inténtalo más tarde." })
             }
         }
 
@@ -246,8 +247,56 @@ const login = async (req, res) => {
 }
 
 const perfil = (req, res) => {
-    const { _id, nombre, apellido, email, rol } = req.usuarioHeader
-    res.status(200).json({ _id, nombre, apellido, email, rol })
+    const { _id, nombre, apellido, email, direccion, telefono, rol } = req.usuarioHeader
+    res.status(200).json({ _id, nombre, apellido, email, direccion, telefono, rol })
+}
+
+const actualizarPerfil = async (req, res) => {
+    try {
+        const { nombre, apellido, email, direccion = "", telefono = "" } = req.body ?? {}
+
+        if ([nombre, apellido, email].some(vacio)) {
+            return res.status(400).json({ msg: "Nombre, apellido y correo son obligatorios" })
+        }
+
+        const emailLimpio = email.trim().toLowerCase()
+        const correoEnUso = await Usuario.findOne({ email: emailLimpio, _id: { $ne: req.usuarioHeader._id } })
+        if (correoEnUso) {
+            return res.status(400).json({ msg: "El correo electrónico ya está registrado por otro usuario" })
+        }
+
+        const usuarioActualizado = await Usuario.findByIdAndUpdate(
+            req.usuarioHeader._id,
+            {
+                nombre: nombre.trim(),
+                apellido: apellido.trim(),
+                email: emailLimpio,
+                direccion: typeof direccion === "string" ? direccion.trim() : "",
+                telefono: typeof telefono === "string" ? telefono.trim() : String(telefono ?? "")
+            },
+            { new: true, runValidators: true }
+        ).select("-password -token -tokenPurpose -tokenExpiresAt")
+
+        if (!usuarioActualizado) {
+            return res.status(404).json({ msg: "No se encontró el usuario" })
+        }
+
+        res.status(200).json({
+            msg: "Perfil actualizado correctamente",
+            usuario: {
+                _id: usuarioActualizado._id,
+                nombre: usuarioActualizado.nombre,
+                apellido: usuarioActualizado.apellido,
+                email: usuarioActualizado.email,
+                direccion: usuarioActualizado.direccion,
+                telefono: usuarioActualizado.telefono,
+                rol: usuarioActualizado.rol
+            }
+        })
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ msg: "Hubo un error al actualizar el perfil" })
+    }
 }
 
 export {
@@ -258,5 +307,6 @@ export {
     comprobarTokenPassword,
     crearNuevoPassword,
     login,
-    perfil
+    perfil,
+    actualizarPerfil
 }

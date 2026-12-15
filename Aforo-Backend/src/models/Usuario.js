@@ -22,6 +22,16 @@ const usuarioSchema = new Schema({
         lowercase: true,
         unique: true
     },
+    direccion: {
+        type: String,
+        trim: true,
+        default: ""
+    },
+    telefono: {
+        type: String,
+        trim: true,
+        default: ""
+    },
     password: {
         type: String,
         required: true
