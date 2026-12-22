@@ -1,8 +1,12 @@
-import app from "./server.js"
-import connection from "./database.js"
+import app from "./server.js";
+import connection from "./database.js";
 
-connection()
+connection();
+
+app.get("/", (req, res) => {
+    res.send("Hola, bienvenido a BiblioESFOT");
+});
 
 app.listen(app.get("port"), () => {
-    console.log(`Servidor BiblioEsfot ejecutándose en el puerto ${app.get("port")}`)
-})
+    console.log(`Servidor BiblioESFOT ejecutándose en el puerto ${app.get("port")}`);
+});
