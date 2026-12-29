@@ -4,49 +4,43 @@
 
 ### Descripción del proyecto
 
-BiblioESFOT es un sistema web desarrollado para facilitar la gestión de los procesos de una biblioteca de la Escuela de Formación de Tecnólogos (ESFOT). El sistema permite administrar la información y ofrecer funcionalidades para la gestión de usuarios y los servicios bibliotecarios.
+BiblioESFOT es un sistema web desarrollado para facilitar la gestión de los procesos de una biblioteca de la Escuela de Formación de Tecnólogos (ESFOT). Permite administrar usuarios y acceder a los servicios bibliotecarios.
 
-El proyecto está desarrollado con una arquitectura cliente-servidor, separando el frontend y el backend para facilitar su mantenimiento y desarrollo.
+El proyecto utiliza una arquitectura cliente-servidor, con el frontend y el backend organizados por separado.
 
 ## Tecnologías utilizadas
 
 ### Frontend
-- **React:** Biblioteca de JavaScript utilizada para desarrollar la interfaz de usuario.
-- **Vite:** Herramienta para ejecutar y construir el proyecto frontend.
-- **JavaScript:** Lenguaje de programación utilizado en la aplicación.
-- **CSS:** Utilizado para los estilos y diseño de la interfaz.
+
+- **React:** Biblioteca para desarrollar la interfaz de usuario.
+- **Vite:** Herramienta para ejecutar y construir el frontend.
+- **JavaScript:** Lenguaje utilizado en la aplicación.
+- **CSS:** Utilizado para los estilos de la interfaz.
 
 ### Backend
+
 - **Node.js:** Entorno de ejecución de JavaScript.
-- **Express:** Framework utilizado para desarrollar el servidor y las API.
-- **MongoDB:** Base de datos NoSQL para almacenar la información del sistema.
-- **JWT (JSON Web Token):** Tecnología utilizada para la autenticación y autorización de usuarios.
+- **Express:** Framework para desarrollar el servidor y las API.
+- **MongoDB:** Base de datos para almacenar la información del sistema.
+- **JWT:** Tecnología utilizada para la autenticación y autorización.
 
 ## Estructura del proyecto
 
 ```text
 BiblioESFOT/
-│
 ├── backend/
 │   ├── src/
 │   ├── package.json
-│   ├── package-lock.json
-│   ├── .env.example
-│   └── .gitignore
-│
+│   └── .env.example
 ├── frontend/
 │   ├── src/
 │   ├── package.json
-│   ├── package-lock.json
-│   └── .gitignore
-│
+│   └── .env.example
 ├── .gitignore
 └── README.md
 ```
 
 ## Requisitos previos
-
-Para ejecutar el proyecto se necesita instalar:
 
 - Node.js
 - npm
@@ -59,65 +53,72 @@ Para ejecutar el proyecto se necesita instalar:
 
 ```bash
 git clone https://github.com/Victorstalin64/BiblioESFOT.git
-cd BiblioEsfot
+cd BiblioESFOT
 ```
 
-### 2. Configurar el Backend
+### 2. Configurar el backend
 
-Ingresar a la carpeta del backend:
+En una terminal, ingresar a la carpeta del backend e instalar las dependencias:
 
 ```bash
 cd backend
-```
-
-Instalar las dependencias:
-
-```bash
 npm install
 ```
 
-Crear el archivo `.env` tomando como referencia `.env.example` y configurar las variables de entorno necesarias para la conexión a MongoDB y la autenticación.
+Crear un archivo `.env` tomando como referencia `.env.example` y configurar las variables necesarias para la conexión a MongoDB, autenticación y envío de correos.
 
-Ejecutar el servidor:
+Iniciar el servidor:
 
 ```bash
 npm run dev
 ```
 
-### 3. Configurar el Frontend
+### 3. Configurar el frontend
 
-Abrir otra terminal y dirigirse a la carpeta del frontend:
+En otra terminal, ingresar a la carpeta del frontend e instalar las dependencias:
 
 ```bash
 cd frontend
-```
-
-Instalar las dependencias:
-
-```bash
 npm install
 ```
 
-Ejecutar la aplicación:
+Opcionalmente, crear un archivo `.env` tomando como referencia `.env.example`. La variable `VITE_BACKEND_URL` permite configurar la URL de la API. Por defecto, el frontend utiliza:
+
+```env
+VITE_BACKEND_URL=http://localhost:3000/api
+```
+
+Iniciar la aplicación:
 
 ```bash
 npm run dev
 ```
 
-La dirección local para acceder al frontend será mostrada en la terminal por Vite.
+Vite mostrará en la terminal la dirección local para abrir el frontend.
+
+## Validación y compilación
+
+Desde la carpeta `frontend`, se pueden ejecutar estos comandos:
+
+```bash
+npm run lint
+npm run build
+```
 
 ## Seguridad
 
-El proyecto incorpora mecanismos de seguridad como:
+El proyecto incorpora mecanismos como:
 
 - Autenticación mediante JWT.
-- Protección de rutas para restringir el acceso a determinadas funcionalidades.
-- Uso de variables de entorno para proteger información sensible.
-- Archivos `.env` excluidos del repositorio mediante `.gitignore`.
+- Protección de rutas privadas.
+- Uso de variables de entorno para la configuración y los datos sensibles.
+- Exclusión de los archivos `.env` del repositorio mediante `.gitignore`.
+
+No publiques archivos `.env` ni credenciales reales en el repositorio.
 
 ## Metodología de desarrollo
 
-El proyecto se desarrolla siguiendo la metodología ágil **Scrum**, organizando el trabajo en sprints y dividiendo las funcionalidades en tareas para facilitar su implementación y seguimiento.
+El proyecto se desarrolla siguiendo la metodología ágil **Scrum**, organizando el trabajo en sprints y dividiendo las funcionalidades en tareas.
 
 ## Repositorio
 
