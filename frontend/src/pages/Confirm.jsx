@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { Link, useParams } from "react-router-dom"
 import { useFetch } from "../hooks/useFetch"
+import apiBaseUrl from "../config/api"
 
 export const Confirm = () => {
     const { fetchDataBackend } = useFetch()
@@ -13,9 +14,9 @@ export const Confirm = () => {
         if (yaEjecutado.current) return
         yaEjecutado.current = true
         const verifyToken = async () => {
-            const url = `${import.meta.env.VITE_BACKEND_URL}/confirmar/${token}`
+            const url = `${apiBaseUrl}/confirmar/${token}`
             const response = await fetchDataBackend(url)
-            setEstado(response ? "confirmado" : "error")
+            setEstado(response && !response.error ? "confirmado" : "error")
         }
         verifyToken()
     }, [])  // eslint-disable-line react-hooks/exhaustive-deps

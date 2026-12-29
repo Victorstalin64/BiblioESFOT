@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form"
 import { useFetch } from "../hooks/useFetch"
 import AuthLayout from "../layout/AuthLayout"
 import PasswordInput from "../components/PasswordInput"
+import apiBaseUrl from "../config/api"
 
 export const Register = () => {
     const { register, handleSubmit, getValues, reset, formState: { errors } } = useForm()
@@ -13,7 +14,7 @@ export const Register = () => {
     const registerUser = async (dataForm) => {
         // eslint-disable-next-line no-unused-vars
         const { confirmarPassword, ...datos } = dataForm
-        const url = `${import.meta.env.VITE_BACKEND_URL}/registro`
+        const url = `${apiBaseUrl}/registro`
         const response = await fetchDataBackend(url, datos, "POST")
         if (response?.pendienteConfirmacion) {
             setCorreoPendiente(datos.email)
@@ -25,7 +26,7 @@ export const Register = () => {
 
     const reenviarConfirmacion = async () => {
         if (!correoPendiente) return
-        const url = `${import.meta.env.VITE_BACKEND_URL}/reenviarconfirmacion`
+        const url = `${apiBaseUrl}/reenviarconfirmacion`
         await fetchDataBackend(url, { email: correoPendiente }, "POST")
     }
 

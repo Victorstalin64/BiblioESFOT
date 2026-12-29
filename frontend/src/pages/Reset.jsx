@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { useFetch } from "../hooks/useFetch"
 import PasswordInput from "../components/PasswordInput"
+import apiBaseUrl from "../config/api"
 
 const Reset = () => {
     const [tokenValido, setTokenValido] = useState(false)
@@ -18,18 +19,18 @@ const Reset = () => {
         if (yaEjecutado.current) return
         yaEjecutado.current = true
         const verifyToken = async () => {
-            const url = `${import.meta.env.VITE_BACKEND_URL}/recuperarpassword/${token}`
+            const url = `${apiBaseUrl}/recuperarpassword/${token}`
             const response = await fetchDataBackend(url)
-            if (response) setTokenValido(true)
+            if (response && !response.error) setTokenValido(true)
             setVerificando(false)
         }
         verifyToken()
     }, [])  // eslint-disable-line react-hooks/exhaustive-deps
 
     const cambiarPassword = async (dataForm) => {
-        const url = `${import.meta.env.VITE_BACKEND_URL}/nuevopassword/${token}`
+        const url = `${apiBaseUrl}/nuevopassword/${token}`
         const response = await fetchDataBackend(url, dataForm, "POST")
-        if (response) setTimeout(() => navigate("/login"), 2000)
+        if (response && !response.error) setTimeout(() => navigate("/login"), 2000)
     }
 
     return (

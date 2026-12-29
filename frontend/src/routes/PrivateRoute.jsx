@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import axios from "axios"
 import { Navigate } from "react-router-dom"
 import storeAuth from "../context/storeAuth"
+import apiBaseUrl from "../config/api"
 
 const PrivateRoute = ({ children }) => {
     const token = storeAuth((state) => state.token)
@@ -18,7 +19,7 @@ const PrivateRoute = ({ children }) => {
         const verificarSesion = async () => {
             try {
                 await axios.get(
-                    `${import.meta.env.VITE_BACKEND_URL}/perfil`,
+                    `${apiBaseUrl}/perfil`,
                     { headers: { Authorization: `Bearer ${token}` } }
                 )
                 if (activo) setValido(true)

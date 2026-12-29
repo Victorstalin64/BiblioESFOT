@@ -2,13 +2,14 @@ import { Link } from "react-router-dom"
 import { useForm } from "react-hook-form"
 import { useFetch } from "../hooks/useFetch"
 import AuthLayout from "../layout/AuthLayout"
+import apiBaseUrl from "../config/api"
 
 export const Forgot = () => {
     const { register, handleSubmit, formState: { errors } } = useForm()
     const { fetchDataBackend, loading } = useFetch()
 
     const sendMail = async (dataForm) => {
-        const url = `${import.meta.env.VITE_BACKEND_URL}/recuperarpassword`
+        const url = `${apiBaseUrl}/recuperarpassword`
         await fetchDataBackend(url, dataForm, "POST")
     }
 

@@ -1,12 +1,11 @@
 import app from "./server.js";
 import connection from "./database.js";
 
-connection();
+await connection();
 
-app.get("/", (req, res) => {
-    res.status(200).json({
-        msg: "Hola, bienvenido a BiblioESFOT"
-    });
+const port = app.get("port");
+app.listen(port, () => {
+    console.log(`Servidor ejecutándose en http://localhost:${port}`);
 });
 
 export default app; 

@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react"
+import axios from "axios"
+import { toast } from "react-toastify"
 import storeAuth from "../context/storeAuth"
 import { useFetch } from "../hooks/useFetch"
 import CardPassword from "../components/CardPassword"
+import apiBaseUrl from "../config/api"
 
 const Profile = () => {
     const token = storeAuth((state) => state.token)
@@ -10,22 +13,34 @@ const Profile = () => {
     const [perfil, setPerfil] = useState({ nombre: "", apellido: "", email: "", direccion: "", telefono: "", rol: "" })
     const [cargandoPerfil, setCargandoPerfil] = useState(true)
 
-    const cargarPerfil = async () => {
-        const url = `${import.meta.env.VITE_BACKEND_URL}/perfil`
-        const response = await fetchDataBackend(url, null, "GET", { Authorization: `Bearer ${token}` })
-        if (response && !response.error) setPerfil({ ...perfil, ...response })
-        setCargandoPerfil(false)
-    }
-
     useEffect(() => {
-        if (token) cargarPerfil()
-        // La carga se ejecuta al entrar a la página o cambiar el token.
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        if (!token) return
+
+        const controller = new AbortController()
+        const cargarPerfil = async () => {
+            const url = `${apiBaseUrl}/perfil`
+            try {
+                const response = await axios.get(url, {
+                    headers: { Authorization: `Bearer ${token}` },
+                    signal: controller.signal,
+                })
+                setPerfil((perfilActual) => ({ ...perfilActual, ...response.data }))
+            } catch (error) {
+                if (!controller.signal.aborted) {
+                    toast.error(error.response?.data?.msg || "Ocurrió un error inesperado")
+                }
+            } finally {
+                if (!controller.signal.aborted) setCargandoPerfil(false)
+            }
+        }
+
+        cargarPerfil()
+        return () => controller.abort()
     }, [token])
 
     const actualizarPerfil = async (e) => {
         e.preventDefault()
-        const url = `${import.meta.env.VITE_BACKEND_URL}/perfil`
+        const url = `${apiBaseUrl}/perfil`
         const response = await fetchDataBackend(url, perfil, "PUT", { Authorization: `Bearer ${token}` })
         if (response && !response.error && response.usuario) {
             setPerfil(response.usuario)

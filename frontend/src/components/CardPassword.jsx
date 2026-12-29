@@ -1,7 +1,7 @@
 import { useState } from "react"
 import storeAuth from "../context/storeAuth"
 import { useFetch } from "../hooks/useFetch"
-import PasswordInput from "./PasswordInput"
+import apiBaseUrl from "../config/api"
 
 const CardPassword = () => {
     const token = storeAuth((state) => state.token)
@@ -14,7 +14,7 @@ const CardPassword = () => {
     const cambiarPassword = async (e) => {
         e.preventDefault()
         setMensaje("")
-        const url = `${import.meta.env.VITE_BACKEND_URL}/actualizarpassword`
+        const url = `${apiBaseUrl}/actualizarpassword`
         const response = await fetchDataBackend(url, datos, "PUT", { Authorization: `Bearer ${token}` })
         if (response && !response.error) {
             setDatos({ passwordActual: "", password: "", confirmarPassword: "" })

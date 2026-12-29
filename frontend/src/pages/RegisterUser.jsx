@@ -2,6 +2,7 @@ import { useForm } from "react-hook-form"
 import storeAuth from "../context/storeAuth"
 import { useFetch } from "../hooks/useFetch"
 import PasswordInput from "../components/PasswordInput"
+import apiBaseUrl from "../config/api"
 
 const RegisterUser = () => {
     const token = storeAuth((state) => state.token)
@@ -9,9 +10,9 @@ const RegisterUser = () => {
     const { register, handleSubmit, getValues, reset, formState: { errors } } = useForm()
 
     const registrar = async (dataForm) => {
-        const { confirmarPassword, ...datos } = dataForm
-        const url = `${import.meta.env.VITE_BACKEND_URL}/usuarios`
-        const response = await fetchDataBackend(url, datos, "POST", { Authorization: `Bearer ${token}` })
+        const { nombre, apellido, email, password } = dataForm
+        const url = `${apiBaseUrl}/usuarios`
+        const response = await fetchDataBackend(url, { nombre, apellido, email, password }, "POST", { Authorization: `Bearer ${token}` })
         if (response && !response.error) reset()
     }
 

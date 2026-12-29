@@ -4,6 +4,7 @@ import { useFetch } from "../hooks/useFetch"
 import storeAuth from "../context/storeAuth"
 import AuthLayout from "../layout/AuthLayout"
 import PasswordInput from "../components/PasswordInput"
+import apiBaseUrl from "../config/api"
 
 const Login = () => {
     const navigate = useNavigate()
@@ -14,9 +15,9 @@ const Login = () => {
     const setNombre = storeAuth((state) => state.setNombre)
 
     const loginUser = async (dataForm) => {
-        const url = `${import.meta.env.VITE_BACKEND_URL}/login`
+        const url = `${apiBaseUrl}/login`
         const response = await fetchDataBackend(url, dataForm, "POST")
-        if (response) {
+        if (response && !response.error) {
             setToken(response.token)
             setRol(response.rol)
             setNombre(`${response.nombre} ${response.apellido}`)
@@ -27,7 +28,7 @@ const Login = () => {
     const reenviarConfirmacion = async () => {
         const email = getValues("email")
         if (!email) return
-        const url = `${import.meta.env.VITE_BACKEND_URL}/reenviarconfirmacion`
+        const url = `${apiBaseUrl}/reenviarconfirmacion`
         await fetchDataBackend(url, { email }, "POST")
     }
 

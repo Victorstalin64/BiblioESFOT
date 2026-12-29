@@ -126,7 +126,8 @@ const recuperarPassword = async (req, res) => {
             try {
                 await sendMailToRecoveryPassword(usuarioBDD.email, token)
             } catch (errorCorreo) {
-                console.log(errorCorreo)
+                console.log(errorCorreo.code || errorCorreo.message)
+                return res.status(503).json({ msg: "No se pudo enviar el correo en este momento" })
             }
         }
 

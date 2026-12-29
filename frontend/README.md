@@ -1,4 +1,18 @@
-# React + Vite
+# BiblioESFOT frontend
+
+## Ejecutar en desarrollo
+
+1. Instala las dependencias con `npm install`.
+2. Inicia el backend en `http://localhost:3000`.
+3. Opcionalmente, crea `.env` tomando `.env.example` como referencia y configura `VITE_BACKEND_URL`. Si no se define, el frontend usa `http://localhost:3000/api`.
+4. Ejecuta `npm run dev` y abre la dirección que muestra Vite (por defecto `http://localhost:5173`).
+
+## Validar y compilar
+
+- `npm run lint`
+- `npm run build`
+
+---
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
