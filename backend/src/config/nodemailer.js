@@ -1,5 +1,7 @@
+
 import nodemailer from "nodemailer"
 import dotenv from "dotenv"
+
 dotenv.config()
 
 const port = Number(process.env.PORT_MAILTRAP) || 587
@@ -17,14 +19,14 @@ const transportador = nodemailer.createTransport({
     socketTimeout: 10000,
 })
 
-// Si falla el envío lanza el error para que el controlador pueda avisar al usuario
 const sendMail = async (to, subject, html) => {
     const info = await transportador.sendMail({
-        from: `"BiblioEsfot" <${process.env.MAIL_FROM || process.env.USER_MAILTRAP}>`,
+        from: `"BiblioESFOT" <${process.env.MAIL_FROM || process.env.USER_MAILTRAP}>`,
         to,
         subject,
         html,
     })
+
     console.log("Correo electrónico enviado:", info.messageId)
 }
 
