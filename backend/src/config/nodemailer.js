@@ -1,33 +1,32 @@
-
-import nodemailer from "nodemailer"
 import dotenv from "dotenv"
-
 dotenv.config()
 
-const port = Number(process.env.PORT_MAILTRAP) || 587
-
-const transportador = nodemailer.createTransport({
-    host: process.env.HOST_MAILTRAP,
-    port,
-    secure: port === 465,
-    auth: {
-        user: process.env.USER_MAILTRAP,
-        pass: process.env.PASSWORD_MAILTRAP,
-    },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 10000,
-})
-
 const sendMail = async (to, subject, html) => {
-    const info = await transportador.sendMail({
-        from: `"BiblioESFOT" <${process.env.MAIL_FROM || process.env.USER_MAILTRAP}>`,
-        to,
-        subject,
-        html,
+    const respuesta = await fetch("https://api.brevo.com/v3/smtp/email", {
+        method: "POST",
+        headers: {
+            accept: "application/json",
+            "content-type": "application/json",
+            "api-key": process.env.BREVO_API_KEY,
+        },
+        body: JSON.stringify({
+            sender: {
+                name: process.env.MAIL_FROM_NAME || "BiblioESFOT",
+                email: process.env.MAIL_FROM,
+            },
+            to: [{ email: to }],
+            subject,
+            htmlContent: html,
+        }),
     })
 
-    console.log("Correo electrónico enviado:", info.messageId)
+    if (!respuesta.ok) {
+        const detalle = await respuesta.text()
+        throw new Error(`Brevo respondió ${respuesta.status}: ${detalle}`)
+    }
+
+    const data = await respuesta.json()
+    console.log("Correo enviado con Brevo:", data.messageId)
 }
 
 export default sendMail
